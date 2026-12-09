@@ -90,7 +90,6 @@ toCameraTarget (fromCharacter player) = Graphics.makeVector2 (offsetted $ player
     offsetted : Nat -> Float -- to center on the screen
     offsetted n = Float.primFloatPlus (Float.primNatToFloat n) 0.5
 
-
 shouldGenerateChunks : Player -> Visible -> IO Bool
 shouldGenerateChunks player (corners topLeft bottomLeft topRight bottomRight) =
     pure (Graphics.checkCollisionPointLine pposition (toVector2 topLeft) (toVector2 topRight) threshold ∨
