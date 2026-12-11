@@ -1,4 +1,4 @@
 name: ih
-include: src
+include: agda
 depend:
   standard-library

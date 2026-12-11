@@ -22,9 +22,8 @@ source-repository head
   type: git
   location: https://github.com/githubuser/ih
 
-executable ih
-  main-is: MAlonzo/Code/Main.hs
-  other-modules:
+library
+  exposed-modules:
       MAlonzo.Code.Agda.Builtin.Bool
       MAlonzo.Code.Agda.Builtin.Char
       MAlonzo.Code.Agda.Builtin.Equality
@@ -130,6 +129,7 @@ executable ih
       MAlonzo.Code.Effect.Empty
       MAlonzo.Code.Effect.Functor
       MAlonzo.Code.Effect.Monad
+      MAlonzo.Code.Free.Church
       MAlonzo.Code.Function
       MAlonzo.Code.Function.Base
       MAlonzo.Code.Function.Bundles
@@ -157,13 +157,15 @@ executable ih
       MAlonzo.Code.Function.Strict
       MAlonzo.Code.Function.Structures
       MAlonzo.Code.Function.Structures.Biased
+      MAlonzo.Code.Ih
       MAlonzo.Code.Ih.Character
+      MAlonzo.Code.Ih.Command
+      MAlonzo.Code.Ih.Free
       MAlonzo.Code.Ih.Map
       MAlonzo.Code.Ih.Player
       MAlonzo.Code.Ih.Render
       MAlonzo.Code.Induction
       MAlonzo.Code.Induction.WellFounded
-      MAlonzo.Code.IO.Primitive
       MAlonzo.Code.IO.Primitive.Core
       MAlonzo.Code.Level
       MAlonzo.Code.Raylib.Graphics
@@ -221,13 +223,29 @@ executable ih
       MAlonzo.Code.Relation.Unary.Properties
       MAlonzo.RTE
       MAlonzo.RTE.Float
+  other-modules:
       Paths_ih
   hs-source-dirs:
-      build/haskell
-  ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints -threaded -rtsopts -with-rtsopts=-N -main-is MAlonzo.Code.Main -XUnicodeSyntax
+      haskell/generated
+  ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints -XUnicodeSyntax
   build-depends:
       base >=4.7 && <5
     , h-raylib
+    , linear
+    , text
+  default-language: Haskell2010
+
+executable ih-exe
+  main-is: Main.hs
+  other-modules:
+      Paths_ih
+  hs-source-dirs:
+      haskell/ih
+  ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints -XUnicodeSyntax -threaded -rtsopts -with-rtsopts=-N
+  build-depends:
+      base >=4.7 && <5
+    , h-raylib
+    , ih
     , linear
     , text
   default-language: Haskell2010
