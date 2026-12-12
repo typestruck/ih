@@ -33,7 +33,7 @@ postulate
     rayWhite : Color
     green : Color
 
-    log : String -> IO ⊤
+    log : String → IO ⊤
     drawing : { B : Set } → IO B → IO B
     drawText : String → Nat → Nat → Nat → Color → IO ⊤
     withWindow : { B : Set } → Nat → Nat → String → Nat → (WindowResources → IO B) → IO B
@@ -43,11 +43,11 @@ postulate
     getRenderWidth : IO Nat
     getRenderHeight : IO Nat
     drawRectangle : Nat → Nat → Nat → Nat → Color → IO ⊤
-    toPlainFloat : Float -> PlainFloat
+    toPlainFloat : Float → PlainFloat
     getCurrentMonitor : IO Nat
-    getMonitorWidth : Nat -> IO Nat
-    getMonitorHeight : Nat -> IO Nat
-    setWindowSize : Nat -> Nat -> IO ⊤
+    getMonitorWidth : Nat → IO Nat
+    getMonitorHeight : Nat → IO Nat
+    setWindowSize : Nat → Nat → IO ⊤
 
 {-# COMPILE GHC withWindow =
     (\a b c d e f → Util.withWindow (fromIntegral b) (fromIntegral c) (DText.unpack d) (fromIntegral e) f) #-}
@@ -69,11 +69,11 @@ postulate
 {-# COMPILE GHC getCurrentMonitor =
     (fmap toInteger Core.getCurrentMonitor) #-}
 {-# COMPILE GHC getMonitorWidth =
-    (\a -> fmap toInteger (Core.getMonitorWidth (fromIntegral a))) #-}
+    (\a → fmap toInteger (Core.getMonitorWidth (fromIntegral a))) #-}
 {-# COMPILE GHC getMonitorHeight =
-    (\a -> fmap toInteger (Core.getMonitorHeight (fromIntegral a))) #-}
+    (\a → fmap toInteger (Core.getMonitorHeight (fromIntegral a))) #-}
 {-# COMPILE GHC setWindowSize =
-    (\a b -> Core.setWindowSize (fromIntegral a) (fromIntegral b)) #-}
+    (\a b → Core.setWindowSize (fromIntegral a) (fromIntegral b)) #-}
 {-# COMPILE GHC log = TIO.putStrLn #-}
 
 {-# COMPILE GHC gray = Colors.gray #-}
@@ -92,7 +92,7 @@ private
 Vector2 : Set
 Vector2 = V2 PlainFloat
 
-makeVector2 : Float -> Float -> Vector2
+makeVector2 : Float → Float → Vector2
 makeVector2 x y = v2 (toPlainFloat x) (toPlainFloat y)
 
 record Camera2d : Set where
@@ -109,12 +109,12 @@ record Camera2d : Set where
 postulate
     beginMode2D : Camera2d → IO ⊤
     endMode2D : IO ⊤
-    checkCollisionPointLine : Vector2 -> Vector2 -> Vector2 -> Nat -> Bool
+    checkCollisionPointLine : Vector2 → Vector2 → Vector2 → Nat → Bool
 
 {-# COMPILE GHC beginMode2D = Core.beginMode2D #-}
 {-# COMPILE GHC endMode2D = Core.endMode2D #-}
 {-# COMPILE GHC
-    checkCollisionPointLine = (\a b c d -> Shapes.checkCollisionPointLine a b c (fromIntegral d)) #-}
+    checkCollisionPointLine = (\a b c d → Shapes.checkCollisionPointLine a b c (fromIntegral d)) #-}
 
 data KeyboardKey : Set where
   keyNull : KeyboardKey

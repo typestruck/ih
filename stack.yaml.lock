@@ -32,6 +32,13 @@ packages:
       size: 8647
   original:
     hackage: text-2.1.2@sha256:2898d240693a61911efc6e9f9dd3f05a1561684b0c42da964b76ae6463dba754,10989
+- completed:
+    hackage: type-aligned-0.9.6@sha256:2517994f5ce77cb8f3c30b33d403a90d36665d3f7ac668241f37a9f11b20db16,1075
+    pantry-tree:
+      sha256: 470fab1da31654617c674ae9c3b3a2c9fd7a1cb8876b45f6e1c600114d1f71f5
+      size: 811
+  original:
+    hackage: type-aligned-0.9.6@sha256:2517994f5ce77cb8f3c30b33d403a90d36665d3f7ac668241f37a9f11b20db16,1075
 snapshots:
 - completed:
     sha256: 54d96d7f7b73fac39a82d73c3211c3436065cfdfa045061ffcadcf881bc40a07

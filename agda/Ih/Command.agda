@@ -1,36 +1,35 @@
 module Ih.Command where
 
+{-# FOREIGN GHC {-# LANGUAGE GADTs #-} #-}
+
 open import Level using (Level; suc)
 open import Effect.Functor using (RawFunctor)
 open import Agda.Builtin.Unit using (⊤; tt)
-open import Function.Base using (_$_)
+open import Function.Base using (_$_; _∘_)
+open import Agda.Builtin.Nat using (Nat)
+open import Agda.Builtin.String using (String)
+{-# FOREIGN GHC import Data.Text (Text) #-}
 
-open import Free.Church using (Free; free)
-import Free.Church as Church
+open import Free.Fast using (Free; _>>=_) public
+import Free.Fast as Fast
 
-private
-    variable
-        l : Level
-        A B : Set l
+{-# FOREIGN GHC
+    data Command output where
+        InitializeWindow :: Command Integer
+        Log :: Text → Command ()
+#-}
 
-data Command {l : Level} (Next : Set l) : Set l where
-    initializeWindowC : Next -> Command Next
+data Command : Set → Set where
+    initializeWindowC : Command Nat
+    logC : String → Command ⊤
 
-private
-    functor : RawFunctor {l} Command
-    functor = record { _<$>_ = map }
-      where
-        map : (A → B) → Command A → Command B
-        map f (initializeWindowC next) = initializeWindowC (f next)
+{-# COMPILE GHC Command = data Command (InitializeWindow | Log) #-}
 
-    -- i doubt we will need it for other types but this should be generic
-    makeFree : {l : Level} -> {A : Set l} -> Command A -> Free Command A
-    makeFree f = free (\g h -> h (g <$> f))
-      where
-        open RawFunctor functor
+Game : (G : Set) → Set₁
+Game G = Free Command G
 
-Game : {l : Level} -> (R : Set l) -> Set (suc l)
-Game R = Free Command R
+initializeWindow : Game Nat
+initializeWindow = Fast.liftF initializeWindowC
 
-initializeWindow : Game ⊤
-initializeWindow = makeFree $ initializeWindowC tt
+log : String → Game ⊤
+log v = Fast.liftF $ logC v

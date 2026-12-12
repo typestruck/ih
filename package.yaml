@@ -23,6 +23,7 @@ dependencies:
 - text
 - h-raylib
 - linear
+- type-aligned
 
 ghc-options:
 - -Wall

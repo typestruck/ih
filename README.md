@@ -1,7 +1,7 @@
 # ih
 
-The best game of all time
+the best game of all time
 
-## AI policy
+## ai policy
 
-No "AI" whatsoever in here. Neither LLms, or agents, or whatever. Just do it yourself
+no "ai" whatsoever in here. neither LLms, or agents, or whatever. just do it yourself

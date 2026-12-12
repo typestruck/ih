@@ -11,7 +11,6 @@ import Data.List as List
 open import Data.Bool.Base using (if_then_else_)
 open import Agda.Builtin.Float using (Float)
 import Agda.Builtin.Float as Float
-open import Effect.Monad using (RawMonad)
 
 open import Ih.Character using (female; human)
 import Ih.Character as Character
@@ -22,18 +21,15 @@ open import Ih.Render using (World; makeWorld; size; corners)
 import Ih.Render as Render
 open import Raylib.Graphics using (WindowResources; rayWhite; gray; keyW; keyA; keyS; keyD)
 import Raylib.Graphics as Graphics
-open import Free.Church  renaming (monad to freeMonad)
-open import Ih.Command using (Game)
+open import Ih.Command using (Game; _>>=_)
 import Ih.Command as Command
-
--- i am not sure if we can get away with not needing the f level
-open RawMonad {f = lzero} {F = Game} freeMonad
 
 game : Game ⊤
 game = do
-    Command.initializeWindow
-    pure tt
+    size <- Command.initializeWindow
+    Command.log $ Show.show size
 
+{-# COMPILE GHC game as game #-}
 
 -- thats forM but i am not sure yet how these work
 -- for : { A : Set } → (A → IO ⊤) → List A → IO ⊤
@@ -46,7 +42,7 @@ game = do
 --     draw newWorld
 --     pure newWorld
 --   where
---     draw : World -> IO ⊤
+--     draw : World → IO ⊤
 --     draw world = do
 --         Graphics.clearBackground rayWhite
 --         Graphics.beginMode2D $ world .camera
@@ -54,7 +50,7 @@ game = do
 --         Render.drawPlayer $ world .player
 --         Graphics.endMode2D
 
---     act : World -> IO World
+--     act : World → IO World
 --     act world = do
 --         let
 --           wplayer = world .player

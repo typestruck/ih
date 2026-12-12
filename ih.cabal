@@ -129,7 +129,7 @@ library
       MAlonzo.Code.Effect.Empty
       MAlonzo.Code.Effect.Functor
       MAlonzo.Code.Effect.Monad
-      MAlonzo.Code.Free.Church
+      MAlonzo.Code.Free.Fast
       MAlonzo.Code.Function
       MAlonzo.Code.Function.Base
       MAlonzo.Code.Function.Bundles
@@ -160,7 +160,6 @@ library
       MAlonzo.Code.Ih
       MAlonzo.Code.Ih.Character
       MAlonzo.Code.Ih.Command
-      MAlonzo.Code.Ih.Free
       MAlonzo.Code.Ih.Map
       MAlonzo.Code.Ih.Player
       MAlonzo.Code.Ih.Render
@@ -233,6 +232,7 @@ library
     , h-raylib
     , linear
     , text
+    , type-aligned
   default-language: Haskell2010
 
 executable ih-exe
@@ -248,4 +248,5 @@ executable ih-exe
     , ih
     , linear
     , text
+    , type-aligned
   default-language: Haskell2010

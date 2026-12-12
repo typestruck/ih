@@ -27,7 +27,7 @@ open Coordinate
 open Fixture
 
 data Visible : Set where
-  corners : (topLeft : Coordinate) -> (bottomLeft : Coordinate) -> (topRight : Coordinate) -> (bottomRight : Coordinate) -> Visible
+  corners : (topLeft : Coordinate) → (bottomLeft : Coordinate) → (topRight : Coordinate) → (bottomRight : Coordinate) → Visible
 
 record World : Set where
   constructor makeWorld
@@ -47,13 +47,13 @@ tile : Nat
 tile = 1
 
 -- we make a rectangle around the existing rectangle
-generateChunks : Visible -> List Fixture
+generateChunks : Visible → List Fixture
 generateChunks (corners topLeft bottomLeft topRight bottomRight) = List.map (makeFixture rock) grid
   where
-    step : Nat → Nat -> Nat -> Nat -> List Coordinate
+    step : Nat → Nat → Nat → Nat → List Coordinate
     step startx starty county n = let cxn = startx + n in List.applyUpTo (λ m → cxn , (starty + m) , 0) county
 
-    makeRectangle : Nat -> Nat -> Nat -> Nat -> List Coordinate
+    makeRectangle : Nat → Nat → Nat → Nat → List Coordinate
     makeRectangle startx starty countx county = List.concat $ List.applyUpTo (step startx starty county) countx
 
     grid =
@@ -62,7 +62,7 @@ generateChunks (corners topLeft bottomLeft topRight bottomRight) = List.map (mak
         makeRectangle (topRight .x) (topRight .y) chunks (1 ⊔ (bottomRight .y ∸ topRight .y)) ++
         makeRectangle (bottomLeft .x ∸ chunks) (bottomLeft .y) (chunks + bottomRight .x ∸ bottomLeft .x + chunks) chunks
 
-expandVisible : Visible -> Visible
+expandVisible : Visible → Visible
 expandVisible (corners topLeft bottomLeft topRight bottomRight) =
     corners ((topLeft .x ∸ chunks) , (topLeft .y ∸ chunks) , 0)
             ((bottomLeft .x ∸ chunks) , (bottomLeft .y + chunks) , 0)
@@ -87,10 +87,10 @@ toVector2 (x , y , _) = Graphics.makeVector2 (Float.primNatToFloat x) (Float.pri
 toCameraTarget : Player → Vector2
 toCameraTarget (fromCharacter player) = Graphics.makeVector2 (offsetted $ player .position .x) (offsetted $ player .position .y)
   where
-    offsetted : Nat -> Float -- to center on the screen
+    offsetted : Nat → Float -- to center on the screen
     offsetted n = Float.primFloatPlus (Float.primNatToFloat n) 0.5
 
-shouldGenerateChunks : Player -> Visible -> IO Bool
+shouldGenerateChunks : Player → Visible → IO Bool
 shouldGenerateChunks player (corners topLeft bottomLeft topRight bottomRight) =
     pure (Graphics.checkCollisionPointLine pposition (toVector2 topLeft) (toVector2 topRight) threshold ∨
           Graphics.checkCollisionPointLine pposition (toVector2 topLeft) (toVector2 bottomLeft) threshold ∨
