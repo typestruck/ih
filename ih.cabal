@@ -163,6 +163,11 @@ library
       MAlonzo.Code.Ih
       MAlonzo.Code.Ih.Character
       MAlonzo.Code.Ih.Command
+      MAlonzo.Code.Ih.Data.Color
+      MAlonzo.Code.Ih.Data.Float
+      MAlonzo.Code.Ih.Data.Key
+      MAlonzo.Code.Ih.Data.Tuple
+      MAlonzo.Code.Ih.Free.Fast
       MAlonzo.Code.Ih.Map
       MAlonzo.Code.Ih.Player
       MAlonzo.Code.Ih.Render

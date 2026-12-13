@@ -1,4 +1,4 @@
-module Extra.Key where
+module Ih.Data.Key where
 
 {-# FOREIGN GHC import Raylib.Types.Core (KeyboardKey(..)) #-}
 

@@ -10,8 +10,8 @@ open import Data.List using (List; []; _∷_; _++_)
 import Data.List as List
 open import Data.Bool.Base using (if_then_else_)
 
-open import Extra.Float using (Float; _nf; _ff; _/f_)
-import Extra.Float as Float
+open import Ih.Data.Float using (Float; _nf; _ff; _/f_)
+import Ih.Data.Float as Float
 open import Ih.Character using (female; human)
 import Ih.Character as Character
 import Ih.Player as Player
@@ -20,11 +20,12 @@ open import Ih.Map as Map
 open import Ih.World using (World; makeWorld; size; corners; _,,_)
 import Ih.Render as Render
 open import Ih.Command using (Game; _>>=_; _>>_; pure)
-open import Extra.Tuple using (Tuple; _×_)
+open import Ih.Data.Tuple using (Tuple; _×_)
 import Ih.Command as Command
-open import Extra.Key using (keyD; keyA; keyS; keyW)
-open import Extra.Color using (white)
+open import Ih.Data.Key using (keyD; keyA; keyS; keyW)
+open import Ih.Data.Color using (white)
 
+-- alternative use the standard category stuff from the std lib
 for : { A : Set } → (A → Game ⊤) → List A → Game ⊤
 for f [] = pure tt
 for f (item ∷ rest) = f item >> for f rest

@@ -1,4 +1,4 @@
-module Extra.Color where
+module Ih.Data.Color where
 
 open import Agda.Builtin.Nat using (Nat)
 

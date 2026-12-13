@@ -1,6 +1,6 @@
 -- for interoping with haskell
 
-module Extra.Tuple where
+module Ih.Data.Tuple where
 
 open import Level using (Level; _⊔_)
 

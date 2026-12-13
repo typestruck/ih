@@ -11,9 +11,9 @@ import qualified Raylib.Types.Core as TCore
 import Raylib.Types.Core.Camera (Camera2D(..))
 import Linear.V2 (V2(..))
 
-import MAlonzo.Code.Extra.Tuple (Tuple(..))
-import MAlonzo.Code.Extra.Color (Color(..))
-import MAlonzo.Code.Free.Fast (Free(..), Kleisli(..), Queue)
+import MAlonzo.Code.Ih.Data.Tuple (Tuple(..))
+import MAlonzo.Code.Ih.Data.Color (Color(..))
+import MAlonzo.Code.Ih.Free.Fast (Free(..), Kleisli(..), Queue)
 import MAlonzo.Code.Ih.Command (Command(..))
 import qualified MAlonzo.Code.Ih as Ih
 import MAlonzo.Code.Ih.World (ScreenCoordinate(..), Camera(..))

@@ -1,4 +1,4 @@
-module Free.Fast where
+module Ih.Free.Fast where
 
 {-# FOREIGN GHC {-# LANGUAGE GADTs #-} #-}
 

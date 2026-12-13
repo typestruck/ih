@@ -1,4 +1,4 @@
-module Extra.Float where
+module Ih.Data.Float where
 
 open import Agda.Builtin.Nat using (Nat)
 open import Agda.Builtin.Float renaming (Float to AgdaFloat)

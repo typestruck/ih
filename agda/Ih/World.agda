@@ -3,7 +3,7 @@ module Ih.World where
 open import Agda.Builtin.Nat using (Nat)
 open import Agda.Builtin.List using (List)
 
-open import Extra.Float using (Float; _nf)
+open import Ih.Data.Float using (Float; _nf)
 open import Ih.Map using (Coordinate; _,_,_; Fixture)
 open import Ih.Player using (Player)
 

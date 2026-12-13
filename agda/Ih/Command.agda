@@ -12,15 +12,15 @@ open import Agda.Builtin.String using (String)
 {-# FOREIGN GHC
     import Data.Text (Text)
     import Raylib.Types.Core (KeyboardKey(..))
-    import MAlonzo.Code.Extra.Color (Color)
+    import MAlonzo.Code.Ih.Data.Color (Color)
     import MAlonzo.Code.Ih.World (ScreenCoordinate, Camera)
 #-}
 
-open import Extra.Color using (Color)
-open import Extra.Key using (Key)
+open import Ih.Data.Color using (Color)
+open import Ih.Data.Key using (Key)
 open import Ih.World using (World; Camera; ScreenCoordinate)
-open import Free.Fast using (Free; _>>=_; _>>_; pure) public
-import Free.Fast as Fast
+open import Ih.Free.Fast using (Free; _>>=_; _>>_; pure) public
+import Ih.Free.Fast as Fast
 
 {-# FOREIGN GHC
     data Command output where

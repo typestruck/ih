@@ -10,8 +10,8 @@ open import Data.List using (_++_; List; [])
 open import Function using (_$_)
 import Data.List as List
 
-open import Extra.Float using (Float; _nf; _ff; _+f_)
-import Extra.Float as Float
+open import Ih.Data.Float using (Float; _nf; _ff; _+f_)
+import Ih.Data.Float as Float
 open import Ih.Character using (Character)
 open import Ih.Player using (Player)
 import Ih.Player as Player
@@ -20,7 +20,7 @@ import Ih.Map as Map
 open import Ih.Command using (Game; _>>=_)
 open import Ih.Command as Command
 open import Ih.World using (World; Visible; corners; ScreenCoordinate; _,,_)
-open import Extra.Color using (gray; green)
+open import Ih.Data.Color using (gray; green)
 
 open Character
 open Player.Player
