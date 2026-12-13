@@ -52,6 +52,9 @@ _>>=_ : Free F A → (A → Free F B) → Free F B
 pure a >>= f = f a
 impure x q >>= f = impure x (snoc q f)
 
+_>>_ : Free F A → Free F B → Free F B
+f >> ff = f >>= (λ a → ff)
+
 liftF : F A → Free F A
 liftF c = impure c empty
 

@@ -1,25 +1,52 @@
-{-# LANGUAGE RankNTypes, GADTs #-}
+{-# LANGUAGE RankNTypes, GADTs, LambdaCase #-}
 module Main (main) where
 
 import Data.TASequence.FastCatQueue ((><), TAViewL(..))
 import qualified Data.TASequence.FastCatQueue as TQueue
 import qualified Data.Text.IO as TIO
+import qualified Raylib.Util as Util
+import qualified Raylib.Core as Core
+import qualified Raylib.Core.Shapes as Shapes
+import qualified Raylib.Types.Core as TCore
+import Raylib.Types.Core.Camera (Camera2D(..))
+import Linear.V2 (V2(..))
 
+import MAlonzo.Code.Extra.Tuple (Tuple(..))
+import MAlonzo.Code.Extra.Color (Color(..))
 import MAlonzo.Code.Free.Fast (Free(..), Kleisli(..), Queue)
 import MAlonzo.Code.Ih.Command (Command(..))
-import MAlonzo.Code.Ih (game)
+import qualified MAlonzo.Code.Ih as Ih
+import MAlonzo.Code.Ih.World (ScreenCoordinate(..), Camera(..))
 
 --haskell code just interprets whatever commands agda doing whatever io is required
 -- this saves the hassle of pretending agda is a general purpose language, while still using its full feature set (unlike agda2hs)
 -- and also allows to switch backends easily if so desired
 
 main :: IO ()
-main = interpret commands game
+main = Util.withWindow 1920 1080 "ih" 60 $ \_ -> do
+    monitor <- Core.getCurrentMonitor
+    width <- Core.getMonitorWidth monitor
+    height <- Core.getMonitorHeight monitor
+    Core.setWindowSize width height
+    Core.toggleFullscreen
+    let T (initialWorld, loop) = Ih.d_game_66 (fromIntegral width) (fromIntegral height)
+    Util.whileWindowOpen_ (\world -> Util.drawing $ interpret commands $ loop world) initialWorld
   where
     commands :: forall o. Command o -> IO o
-    commands (InitializeWindow) = pure 34
-    commands (Log v) = TIO.putStrLn v
+    commands = \case
+        Log v -> TIO.putStrLn v
+        IsKeyDown key -> Core.isKeyDown key
+        IsApproachingLine l m n t -> pure $ Shapes.checkCollisionPointLine (toV2 l) (toV2 m) (toV2 n) (fromInteger t)
+        FillScreen c -> Core.clearBackground $ toColor c
+        Start2d c -> Core.beginMode2D $ toCamera c
+        End2d -> Core.endMode2D
+        DrawRectangle x y w h c -> Shapes.drawRectangle (fromInteger x) (fromInteger y) (fromInteger w) (fromInteger h) (toColor c)
 
+    toV2 (ScreenCoordinate x y) = V2 x y
+    toColor (Color r g b a) = TCore.Color (fromInteger r) (fromInteger g) (fromInteger b) (fromInteger a)
+    toCamera (Camera o t r z) = Camera2D (toV2 o) (toV2 t) (fromInteger r) (fromInteger z)
+
+-- see agda/Free/Fast.agda
 interpret :: Monad m => (forall x. f x → m x) → Free f a → m a
 interpret _ (Pure a) = pure a
 interpret meaning (Impure c queue) = do

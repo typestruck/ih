@@ -1,35 +1,69 @@
 module Ih.Command where
 
+-- it would be nice to automate the boilerplate here
+
 {-# FOREIGN GHC {-# LANGUAGE GADTs #-} #-}
 
-open import Level using (Level; suc)
-open import Effect.Functor using (RawFunctor)
 open import Agda.Builtin.Unit using (⊤; tt)
 open import Function.Base using (_$_; _∘_)
 open import Agda.Builtin.Nat using (Nat)
+open import Agda.Builtin.Bool using (Bool)
 open import Agda.Builtin.String using (String)
-{-# FOREIGN GHC import Data.Text (Text) #-}
+{-# FOREIGN GHC
+    import Data.Text (Text)
+    import Raylib.Types.Core (KeyboardKey(..))
+    import MAlonzo.Code.Extra.Color (Color)
+    import MAlonzo.Code.Ih.World (ScreenCoordinate, Camera)
+#-}
 
-open import Free.Fast using (Free; _>>=_) public
+open import Extra.Color using (Color)
+open import Extra.Key using (Key)
+open import Ih.World using (World; Camera; ScreenCoordinate)
+open import Free.Fast using (Free; _>>=_; _>>_; pure) public
 import Free.Fast as Fast
 
 {-# FOREIGN GHC
     data Command output where
-        InitializeWindow :: Command Integer
         Log :: Text → Command ()
+        IsKeyDown :: KeyboardKey → Command Bool
+        IsApproachingLine :: ScreenCoordinate → ScreenCoordinate → ScreenCoordinate → Integer → Command Bool
+        FillScreen :: Color → Command ()
+        Start2d :: Camera → Command ()
+        End2d :: Command ()
+        DrawRectangle :: Integer → Integer → Integer → Integer → Color → Command ()
 #-}
 
-data Command : Set → Set where
-    initializeWindowC : Command Nat
+data Command : Set → Set  where
     logC : String → Command ⊤
+    keyDownC : Key → Command Bool
+    approachingLineC : ScreenCoordinate → ScreenCoordinate → ScreenCoordinate → Nat → Command Bool
+    fillScreenC : Color → Command ⊤
+    start2dC : Camera → Command ⊤
+    end2dC : Command ⊤
+    drawRectangleC : Nat → Nat → Nat → Nat → Color → Command ⊤
 
-{-# COMPILE GHC Command = data Command (InitializeWindow | Log) #-}
+{-# COMPILE GHC Command = data Command (Log | IsKeyDown | IsApproachingLine | FillScreen | Start2d | End2d | DrawRectangle) #-}
 
 Game : (G : Set) → Set₁
 Game G = Free Command G
 
-initializeWindow : Game Nat
-initializeWindow = Fast.liftF initializeWindowC
-
 log : String → Game ⊤
-log v = Fast.liftF $ logC v
+log  = Fast.liftF ∘ logC
+
+keyDown? : Key → Game Bool
+keyDown? = Fast.liftF ∘ keyDownC
+
+approachingLine? : ScreenCoordinate → ScreenCoordinate → ScreenCoordinate → Nat → Game Bool
+approachingLine? p l m t = Fast.liftF $ approachingLineC p l m t
+
+fillScreen : Color → Game ⊤
+fillScreen = Fast.liftF ∘ fillScreenC
+
+start2d : Camera → Game ⊤
+start2d = Fast.liftF ∘ start2dC
+
+end2d : Game ⊤
+end2d = Fast.liftF end2dC
+
+drawRectangle : Nat → Nat → Nat → Nat → Color → Game ⊤
+drawRectangle x y w h c = Fast.liftF $ drawRectangleC x y w h c

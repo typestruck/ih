@@ -29,7 +29,6 @@ library
       MAlonzo.Code.Agda.Builtin.Equality
       MAlonzo.Code.Agda.Builtin.Float
       MAlonzo.Code.Agda.Builtin.Int
-      MAlonzo.Code.Agda.Builtin.IO
       MAlonzo.Code.Agda.Builtin.List
       MAlonzo.Code.Agda.Builtin.Maybe
       MAlonzo.Code.Agda.Builtin.Nat
@@ -129,6 +128,10 @@ library
       MAlonzo.Code.Effect.Empty
       MAlonzo.Code.Effect.Functor
       MAlonzo.Code.Effect.Monad
+      MAlonzo.Code.Extra.Color
+      MAlonzo.Code.Extra.Float
+      MAlonzo.Code.Extra.Key
+      MAlonzo.Code.Extra.Tuple
       MAlonzo.Code.Free.Fast
       MAlonzo.Code.Function
       MAlonzo.Code.Function.Base
@@ -163,11 +166,10 @@ library
       MAlonzo.Code.Ih.Map
       MAlonzo.Code.Ih.Player
       MAlonzo.Code.Ih.Render
+      MAlonzo.Code.Ih.World
       MAlonzo.Code.Induction
       MAlonzo.Code.Induction.WellFounded
-      MAlonzo.Code.IO.Primitive.Core
       MAlonzo.Code.Level
-      MAlonzo.Code.Raylib.Graphics
       MAlonzo.Code.Relation.Binary.Bundles
       MAlonzo.Code.Relation.Binary.Bundles.Raw
       MAlonzo.Code.Relation.Binary.Consequences
