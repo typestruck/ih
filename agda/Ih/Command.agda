@@ -6,19 +6,22 @@ module Ih.Command where
 
 open import Agda.Builtin.Unit using (⊤; tt)
 open import Function.Base using (_$_; _∘_)
-open import Agda.Builtin.Nat using (Nat)
+open import Data.Nat.Base using (ℕ)
 open import Agda.Builtin.Bool using (Bool)
 open import Agda.Builtin.String using (String)
 {-# FOREIGN GHC
     import Data.Text (Text)
     import Raylib.Types.Core (KeyboardKey(..))
     import MAlonzo.Code.Ih.Data.Color (Color)
-    import MAlonzo.Code.Ih.World (ScreenCoordinate, Camera)
+    import MAlonzo.Code.Ih.World (Camera)
+    import MAlonzo.Code.Ih.Map (Coordinate)
 #-}
 
 open import Ih.Data.Color using (Color)
 open import Ih.Data.Key using (Key)
-open import Ih.World using (World; Camera; ScreenCoordinate)
+open import Ih.World using (World; Camera)
+open import Ih.Map using (Coordinate)
+open import Ih.Data.Float using (Float)
 open import Ih.Free.Fast using (Free; _>>=_; _>>_; pure) public
 import Ih.Free.Fast as Fast
 
@@ -26,21 +29,21 @@ import Ih.Free.Fast as Fast
     data Command output where
         Log :: Text → Command ()
         IsKeyDown :: KeyboardKey → Command Bool
-        IsApproachingLine :: ScreenCoordinate → ScreenCoordinate → ScreenCoordinate → Integer → Command Bool
+        IsApproachingLine :: Coordinate → Coordinate → Coordinate → Integer → Command Bool
         FillScreen :: Color → Command ()
         Start2d :: Camera → Command ()
         End2d :: Command ()
-        DrawRectangle :: Integer → Integer → Integer → Integer → Color → Command ()
+        DrawRectangle :: Coordinate → Double → Double → Color → Command ()
 #-}
 
 data Command : Set → Set  where
     logC : String → Command ⊤
     keyDownC : Key → Command Bool
-    approachingLineC : ScreenCoordinate → ScreenCoordinate → ScreenCoordinate → Nat → Command Bool
+    approachingLineC : Coordinate → Coordinate → Coordinate → ℕ → Command Bool
     fillScreenC : Color → Command ⊤
     start2dC : Camera → Command ⊤
     end2dC : Command ⊤
-    drawRectangleC : Nat → Nat → Nat → Nat → Color → Command ⊤
+    drawRectangleC : Coordinate → Float → Float → Color → Command ⊤
 
 {-# COMPILE GHC Command = data Command (Log | IsKeyDown | IsApproachingLine | FillScreen | Start2d | End2d | DrawRectangle) #-}
 
@@ -53,7 +56,7 @@ log  = Fast.liftF ∘ logC
 keyDown? : Key → Game Bool
 keyDown? = Fast.liftF ∘ keyDownC
 
-approachingLine? : ScreenCoordinate → ScreenCoordinate → ScreenCoordinate → Nat → Game Bool
+approachingLine? : Coordinate → Coordinate → Coordinate → ℕ → Game Bool
 approachingLine? p l m t = Fast.liftF $ approachingLineC p l m t
 
 fillScreen : Color → Game ⊤
@@ -65,5 +68,5 @@ start2d = Fast.liftF ∘ start2dC
 end2d : Game ⊤
 end2d = Fast.liftF end2dC
 
-drawRectangle : Nat → Nat → Nat → Nat → Color → Game ⊤
-drawRectangle x y w h c = Fast.liftF $ drawRectangleC x y w h c
+drawRectangle : Coordinate → Float → Float → Color → Game ⊤
+drawRectangle cd w h c = Fast.liftF $ drawRectangleC cd w h c

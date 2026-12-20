@@ -1,35 +1,26 @@
 module Ih.World where
 
-open import Agda.Builtin.Nat using (Nat)
+open import Data.Nat.Base using (ℕ)
 open import Agda.Builtin.List using (List)
 
-open import Ih.Data.Float using (Float; _nf)
+open import Ih.Data.Float using (Float)
 open import Ih.Map using (Coordinate; _,_,_; Fixture)
 open import Ih.Player using (Player)
+{-# FOREIGN GHC import MAlonzo.Code.Ih.Map (Coordinate) #-}
 
-size : Nat
-size = 10000000
+size : Float
+size = 10000000.0
 
-{-# FOREIGN GHC data ScreenCoordinate = ScreenCoordinate Float Float  #-}
-
--- while our world is nice and nat, the underlining library takes floats
-data ScreenCoordinate : Set where
-    _,,_ : Float → Float → ScreenCoordinate
-
-{-# COMPILE GHC ScreenCoordinate = data ScreenCoordinate (ScreenCoordinate) #-}
-
-infix 2 _,,_
-
-{-# FOREIGN GHC data Camera = Camera ScreenCoordinate ScreenCoordinate Integer Integer #-}
+{-# FOREIGN GHC data Camera = Camera Coordinate Coordinate Integer Integer #-}
 
 -- here to avoid cyclic imports
 record Camera : Set where
     constructor makeCamera2d
     field
-        offset : ScreenCoordinate
-        target : ScreenCoordinate
-        rotation : Nat
-        zoom : Nat
+        offset : Coordinate
+        target : Coordinate
+        rotation : ℕ
+        zoom : ℕ
 
 {-# COMPILE GHC Camera = data Camera (Camera) #-}
 

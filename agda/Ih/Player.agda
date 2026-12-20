@@ -1,6 +1,6 @@
 module Ih.Player where
 
-open import Agda.Builtin.Nat using (Nat)
+open import Data.Nat.Base using (ℕ)
 open import Function using (_$_)
 open import Agda.Builtin.String using (String)
 
@@ -12,7 +12,7 @@ record Player : Set where
   field
       character : Character
 
-make : String → Nat → Gender → Role → String → String → Coordinate → Player
+make : String → ℕ → Gender → Role → String → String → Coordinate → Player
 make name age gender role mainTrait secondaryTrait position =
     fromCharacter $ makeCharacter name age gender role mainTrait secondaryTrait none position
 

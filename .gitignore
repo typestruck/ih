@@ -25,3 +25,5 @@ dist/
 
 .stack-work/
 *~
+
+/jcon/

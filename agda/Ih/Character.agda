@@ -3,7 +3,7 @@ module Ih.Character where
 open import Ih.Map using (Coordinate)
 open import Agda.Builtin.String using (String)
 open import Data.List using (List)
-open import Agda.Builtin.Nat using (Nat)
+open import Data.Nat.Base using (ℕ)
 
 data Gender : Set where
   male : Gender
@@ -26,7 +26,7 @@ record Character : Set where
   constructor makeCharacter
   field
     name : String
-    age : Nat
+    age : ℕ
     gender : Gender
     role : Role
     mainTrait : String

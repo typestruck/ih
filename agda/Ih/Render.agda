@@ -1,6 +1,6 @@
 module Ih.Render where
 
-open import Agda.Builtin.Nat
+open import Data.Nat.Base
 open import Data.Nat
 open import Agda.Builtin.String using (String)
 open import Agda.Builtin.Unit using (⊤)
@@ -10,7 +10,7 @@ open import Data.List using (_++_; List; [])
 open import Function using (_$_)
 import Data.List as List
 
-open import Ih.Data.Float using (Float; _nf; _ff; _+f_)
+open import Ih.Data.Float using (Float; FloatMath; _fn)
 import Ih.Data.Float as Float
 open import Ih.Character using (Character)
 open import Ih.Player using (Player)
@@ -19,7 +19,7 @@ open import Ih.Map using (Coordinate; Fixture; makeFixture; _,_,_; Material; roc
 import Ih.Map as Map
 open import Ih.Command using (Game; _>>=_)
 open import Ih.Command as Command
-open import Ih.World using (World; Visible; corners; ScreenCoordinate; _,,_)
+open import Ih.World using (World; Visible; corners)
 open import Ih.Data.Color using (gray; green)
 
 open Character
@@ -27,53 +27,48 @@ open Player.Player
 open Coordinate
 open Fixture
 
-chunks : Nat
+open FloatMath {{...}}
+
+chunks : ℕ
 chunks = 50
 
-tile : Nat
-tile = 1
-
-toScreenCoordinate : Coordinate → ScreenCoordinate
-toScreenCoordinate (x , y , _) =  x nf ,,  y nf
+tile : Float
+tile = 1.0
 
 -- we make a rectangle around the existing rectangle
 generateChunks : Visible → List Fixture
 generateChunks (corners topLeft bottomLeft topRight bottomRight) = List.map (makeFixture rock) grid
   where
-    step : Nat → Nat → Nat → Nat → List Coordinate
-    step startx starty county n = let cxn = startx + n in List.applyUpTo (λ m → cxn , starty + m , 0) county
+    step : Float → Float → ℕ → ℕ → List Coordinate
+    step startx starty county n = let cxn = startx +f n in List.applyUpTo (λ m → cxn , starty +f m , 0.0) county
 
-    makeRectangle : Nat → Nat → Nat → Nat → List Coordinate
+    makeRectangle : Float → Float → ℕ → ℕ → List Coordinate
     makeRectangle startx starty countx county = List.concat $ List.applyUpTo (step startx starty county) countx
 
     grid =
-        makeRectangle (topLeft .x ∸ chunks) (topLeft .y) chunks (1 ⊔ (bottomLeft .y ∸ topLeft .y)) ++
-        makeRectangle (topLeft .x ∸ chunks) (topLeft .y ∸ chunks) (chunks + topRight .x ∸ topLeft .x + chunks) chunks ++
-        makeRectangle (topRight .x) (topRight .y) chunks (1 ⊔ (bottomRight .y ∸ topRight .y)) ++
-        makeRectangle (bottomLeft .x ∸ chunks) (bottomLeft .y) (chunks + bottomRight .x ∸ bottomLeft .x + chunks) chunks
+        makeRectangle (topLeft .x -f chunks) (topLeft .y) chunks (1 ⊔ (bottomLeft .y -f topLeft .y) fn) ++
+        makeRectangle (topLeft .x -f chunks) (topLeft .y -f chunks) ((chunks +f topRight .x -f topLeft .x +f chunks) fn) chunks ++
+        makeRectangle (topRight .x) (topRight .y) chunks (1 ⊔ (bottomRight .y -f topRight .y) fn ) ++
+        makeRectangle (bottomLeft .x -f chunks) (bottomLeft .y) ((chunks +f bottomRight .x -f bottomLeft .x +f chunks) fn) chunks
 
 expandVisible : Visible → Visible
 expandVisible (corners topLeft bottomLeft topRight bottomRight) =
-    corners (topLeft .x ∸ chunks , topLeft .y ∸ chunks , 0)
-            (bottomLeft .x ∸ chunks , bottomLeft .y + chunks , 0)
-            (topRight .x + chunks , topRight .y ∸ chunks , 0)
-            (bottomRight .x + chunks , bottomRight .y + chunks , 0)
+    corners (topLeft .x -f chunks , topLeft .y -f chunks , 0.0)
+            (bottomLeft .x -f chunks , bottomLeft .y +f chunks , 0.0)
+            (topRight .x +f chunks , topRight .y -f chunks , 0.0)
+            (bottomRight .x +f chunks , bottomRight .y +f chunks , 0.0)
 
 drawFixture : Fixture → Game ⊤
-drawFixture record { position = record { x = fx; y = fy } } = Command.drawRectangle fx fy tile tile gray
+drawFixture record { position = fposition} = Command.drawRectangle fposition tile tile gray
 
 drawPlayer : Player → Game ⊤
-drawPlayer record { character = record { position = record { x = px; y = py } } } = Command.drawRectangle px py tile tile green
+drawPlayer record { character = record { position = pposition } } = Command.drawRectangle pposition tile tile green
 
-toCameraTarget : Player → ScreenCoordinate
-toCameraTarget record { character = record { position = record { x = px; y = py } } } = offsetted px ,,  offsetted py
-  where
-    offsetted : Nat → Float -- to center on the screen
-    offsetted n = n nf +f 0.5 ff
+toCameraTarget : Player → Coordinate
+toCameraTarget record { character = record { position = record { x = px; y = py } } } =  px +f 0.5 , py +f 0.5 , 0.0 -- to center on the screen
 
 shouldGenerateChunks : Player → Visible → Game Bool
-shouldGenerateChunks player (corners tl bl tr br) with toScreenCoordinate (player .character .position) | toScreenCoordinate tl | toScreenCoordinate bl | toScreenCoordinate tr | toScreenCoordinate br
-shouldGenerateChunks _ _  | pposition | topLeft | bottomLeft | topRight | bottomRight = do
+shouldGenerateChunks record { character = record { position = pposition }} (corners topLeft bottomLeft topRight bottomRight) = do
     top <- Command.approachingLine? pposition topLeft topRight threshold
     left <- Command.approachingLine? pposition topLeft bottomLeft threshold
     bottom <- Command.approachingLine? pposition bottomLeft bottomRight threshold
